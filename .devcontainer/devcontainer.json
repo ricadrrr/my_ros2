@@ -1,0 +1,80 @@
+{
+  "name": "ROS2 Humble Dev",
+  "image": "ros2_humble_fat",
+  "remoteUser": "rica",
+  "workspaceFolder": "/home/rica/ros2_ws",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/rica/ros2_ws/src,type=bind,consistency=cached",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "MS-CEINTL.vscode-language-pack-zh-hans",
+        "ms-vscode.cmake-tools",
+        "usernamehw.errorlens",
+        "ms-python.black-formatter",
+        "Ranch-Hand-Robotics.rde-pack"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/bin/bash",
+            "args": ["-c", "source /opt/ros/humble/setup.bash && exec bash"]
+          }
+        },
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "C_Cpp.default.includePath": [
+          "/opt/ros/humble/include",
+          "/usr/include",
+          "${workspaceFolder}/src/**"
+        ],
+        "locale": "zh-cn"
+      }
+    }
+  },
+  "runArgs": [
+    "--privileged",
+    "--network=host",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp:unconfined",
+    "--ipc=host",
+    "--gpus=all",
+    "--device=/dev/dri:/dev/dri",
+    "--group-add=44",
+    "--group-add=110",
+    "-v",
+    "/tmp/.X11-unix:/tmp/.X11-unix:rw",
+    "-v",
+    "${localEnv:HOME}/.Xauthority:/home/rica/.Xauthority:rw",
+    "-v",
+    "/usr/lib/x86_64-linux-gnu/libGL.so.1:/usr/lib/x86_64-linux-gnu/libGL.so.1:ro",
+    "-v",
+    "/usr/lib/x86_64-linux-gnu/libEGL.so.1:/usr/lib/x86_64-linux-gnu/libEGL.so.1:ro",
+    "-v",
+    "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.0:/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.0:ro",
+    "-v",
+    "/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so.0:/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so.0:ro",
+    "-v",
+    "/usr/lib/x86_64-linux-gnu/libOpenGL.so.0:/usr/lib/x86_64-linux-gnu/libOpenGL.so.0:ro",
+    "-v",
+    "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0:/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0:ro"
+  ],
+  "containerEnv": {
+    "ROS_DOMAIN_ID": "0",
+    "ROS_LOCALHOST_ONLY": "0",
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "QT_X11_NO_MITSHM": "1",
+    "XDG_RUNTIME_DIR": "/tmp/runtime-rica",
+    "NVIDIA_DRIVER_CAPABILITIES": "all",
+    "GZ_SIM_RESOURCE_PATH": "/home/rica/ros2_ws/src",
+    "__GLX_VENDOR_LIBRARY_NAME": "nvidia",
+    "EGL_PLATFORM": "x11",
+    "LIBGL_DEBUG": "verbose"
+  },
+  "postCreateCommand": "mkdir -p /tmp/runtime-rica && chmod 700 /tmp/runtime-rica && sudo groupadd -g 110 render && sudo usermod -aG render,42,44,46,1000 rica && sudo rosdep install --from-paths src --ignore-src -y || true",
+  "postStartCommand": "xhost +local: || echo '请在宿主机运行: xhost +local:'",
+  "forwardPorts": [8765, 8080]
+}

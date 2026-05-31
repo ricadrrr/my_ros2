@@ -1,0 +1,21 @@
+<launch>
+    <!-- 定义模型路径 -->
+    <let name="urdf_path"
+         value="$(find-pkg-share my_robot_description)/urdf/benben.urdf.xacro"/>
+    <let name="rviz_config_path"
+         value="$(find-pkg-share my_robot_description)/rviz/urdf_config.rviz"/>
+                  
+
+    <!-- 启动 robot_state_publisher，加载模型 -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description"
+                value="$(command 'xacro $(var urdf_path)')"/>
+    </node>
+
+    <!-- 启动关节状态发布者（带 GUI 滑条） -->
+    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/>
+
+    <!-- 启动 RViz -->
+    <node pkg="rviz2" exec="rviz2" output="screen"
+        args="-d $(var rviz_config_path)"/>
+</launch>

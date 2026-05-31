@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+        <mesh filename="package://my_robot_description/meshes/Link_1.STL" />
+
+  <!-- 底座：直接作为根连杆，无需 base_footprint -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0990296404078184 2.45209794747807E-16 -0.00696313924999062" rpy="0 0 0" />
+      <mass value="0.46039045361841" />
+      <inertia ixx="0.0015194284892792" ixy="8.30108163006363E-19" ixz="-1.46753786082722E-08"
+               iyy="0.00607958915845241" iyz="-2.77307536479485E-21" izz="0.0075962669579283" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/base_link.STL" />
+      </geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <!-- 碰撞盒适当增大，确保底座能稳定支撑 -->
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3 0.3 0.15" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- 为底座添加摩擦属性，防止在光滑地面上滑动 -->
+  <gazebo reference="base_link">
+    <mu1>0.9</mu1>
+    <mu2>0.9</mu2>
+  </gazebo>
+
+  <!-- Link_1 -->
+  <link name="Link_1">
+    <inertial>
+      <origin xyz="0.00295637307034295 -0.00337121766262199 0.0505823431724893" rpy="0 0 0" />
+      <mass value="0.244231159870631" />
+      <inertia ixx="0.00012691348525653" ixy="-3.98664818321976E-06" ixz="-2.07179634827805E-06"
+               iyy="0.000143530384183566" iyz="1.06042446034426E-05" izz="0.000103418641504952" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/Link_1.STL" />
+      </geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.15 0.15 0.15" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_1" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Link_1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+    <dynamics damping="0.3" friction="0.3"/>
+  </joint>
+
+  <!-- Link_2 -->
+  <link name="Link_2">
+    <inertial>
+      <origin xyz="0.055476988296826 -6.48092690624935E-15 0.00530207918062419" rpy="0 0 0" />
+      <mass value="0.028369948355498" />
+      <inertia ixx="4.00279630646199E-06" ixy="-4.14762568540051E-20" ixz="2.12591802833286E-20"
+               iyy="4.66257666197699E-05" iyz="-2.13845089013305E-21" izz="5.05259931204683E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/Link_2.STL" />
+      </geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1 0.1 0.06" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_2" type="revolute">
+    <origin xyz="0 -0.027 0.082" rpy="1.5708 0 0" />
+    <parent link="Link_1" />
+    <child link="Link_2" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+    <dynamics damping="0.3" friction="0.3"/>
+  </joint>
+
+  <!-- Link_3 -->
+  <link name="Link_3">
+    <inertial>
+      <origin xyz="-0.000781679152135645 0.0338583039064796 -0.025510281391332" rpy="0 0 0" />
+      <mass value="0.240765846174767" />
+      <inertia ixx="0.000101313220992493" ixy="2.13129590170993E-06" ixz="-1.49222467574028E-07"
+               iyy="8.29703884479117E-05" iyz="-1.11693159981904E-06" izz="9.22314728601513E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/Link_3.STL" />
+      </geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.15 0.15 0.1" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_3" type="revolute">
+    <origin xyz="0.12 0 0.001" rpy="0 0 0" />
+    <parent link="Link_2" />
+    <child link="Link_3" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+    <dynamics damping="0.3" friction="0.3"/>
+  </joint>
+
+  <!-- Link_4 -->
+  <link name="Link_4">
+    <inertial>
+      <origin xyz="0.000156475233070969 -0.000408290394850103 0.0398480857832117" rpy="0 0 0" />
+      <mass value="0.0762572509188842" />
+      <inertia ixx="1.10231220757803E-05" ixy="-1.89723202510427E-08" ixz="2.34224879913633E-09"
+               iyy="1.29611341059094E-05" iyz="-2.26182339863344E-08" izz="1.5841872936308E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/Link_4.STL" />
+      </geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.06 0.06" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Joint_4" type="revolute">
+    <origin xyz="-0.022 0.0695 -0.028" rpy="3.1416 1.5708 0" />
+    <parent link="Link_3" />
+    <child link="Link_4" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
+    <dynamics damping="0.3" friction="0.3"/>
+  </joint>
+
+
+
+</robot>
