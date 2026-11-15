@@ -1,5 +1,30 @@
-- ros_topic_name: "/joint_states"
-  gz_topic_name: "/world/empty/model/benben/joint_state"
-  ros_type_name: "sensor_msgs/msg/JointState"
-  gz_type_name: "ignition.msgs.Model"
-  direction: GZ_TO_ROS
+# 只把指令送进 Gazebo。
+# /joint_states 只由 joint_state_broadcaster 发，避免和 Gazebo 抢话题导致时动时不动。
+
+# Joint 1 位置指令（ROS2 → Gazebo）
+- ros_topic_name: "/benben/Joint_1/cmd_pos"
+  gz_topic_name: "/model/benben/joint/Joint_1/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+# Joint 2 位置指令（ROS2 → Gazebo）
+- ros_topic_name: "/benben/Joint_2/cmd_pos"
+  gz_topic_name: "/model/benben/joint/Joint_2/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+# Joint 3 位置指令（ROS2 → Gazebo）
+- ros_topic_name: "/benben/Joint_3/cmd_pos"
+  gz_topic_name: "/model/benben/joint/Joint_3/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+# Joint 4 位置指令（ROS2 → Gazebo）
+- ros_topic_name: "/benben/Joint_4/cmd_pos"
+  gz_topic_name: "/model/benben/joint/Joint_4/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ

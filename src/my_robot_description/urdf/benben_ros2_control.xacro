@@ -1,0 +1,53 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+    <ros2_control name="BenbenHardware" type="system">
+        <hardware>
+            <plugin>my_robot_bringup/BenbenHardware</plugin>
+            <param name="can_interface">can0</param>
+            <param name="motor_ids">1,2,3,4</param>
+            <!-- 零位标定：软件角与 URDF 同一套；软件角 = direction*(电机角-offset) -->
+            <param name="joint_offsets">-1.7584115358205548,-0.3778515297169456,-0.7410162508583209,0.009727626459143934</param>
+            <!-- 仅翻转与 URDF 轴向相反的电机。J2：URDF 只许负向，实物只许顺时针且顺时针使原始读数变正 → direction=-1 -->
+            <param name="joint_directions">1,-1,1,1</param>
+            <!-- 仅告警用，超时不再失能（失能会掉臂） -->
+            <param name="feedback_timeout">2.0</param>
+            <!-- 与 URDF 限位一致，保证 MoveIt 规划数字可直接下到真机 -->
+            <param name="joint_lower_limits">-6.28,-4.19,-1.75,-2.97</param>
+            <param name="joint_upper_limits">6.28,0.0,2.97,2.97</param>
+            <!-- 真机位速趋近速率 (rad/s) -->
+            <param name="max_command_velocity">1.0</param>
+        </hardware>
+
+        <joint name="Joint_1">
+            <command_interface name="position"/>
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="Joint_2">
+            <command_interface name="position"/>
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="Joint_3">
+            <command_interface name="position"/>
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="Joint_4">
+            <command_interface name="position"/>
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+
+</robot>

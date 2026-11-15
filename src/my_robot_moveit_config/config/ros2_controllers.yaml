@@ -1,0 +1,31 @@
+# MoveIt Setup Assistant 生成的 ros2_control 配置文件。
+#
+# 本项目正式的仿真/真机控制器主配置统一放在：
+#   my_robot_bringup/config/benben_controllers.yaml
+#
+# 当前文件仅作为 MoveIt 配置包中的参考/兼容文件保留，主流程 launch 不应依赖它。
+# 如果以后修改控制器接口、关节列表或约束，请优先修改 bringup 里的 benben_controllers.yaml。
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - Joint_1
+      - Joint_2
+      - Joint_3
+      - Joint_4
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity

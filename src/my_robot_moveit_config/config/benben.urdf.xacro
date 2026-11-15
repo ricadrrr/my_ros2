@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="benben">
+    <!-- MoveIt 只复用正式 robot_description，不再叠加 mock ros2_control。 -->
+    <xacro:include filename="$(find my_robot_description)/urdf/benben.urdf.xacro" />
+
+</robot>

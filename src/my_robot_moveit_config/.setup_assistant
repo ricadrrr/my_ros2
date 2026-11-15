@@ -1,0 +1,31 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: my_robot_description
+    relative_path: urdf/benben_sim.urdf.xacro
+  srdf:
+    relative_path: config/benben.srdf
+  package_settings:
+    author_name: ricadrrr
+    author_email: 1516519679@qq,com
+    generated_timestamp: 1782386586
+  control_xacro:
+    command:
+      - position
+      - velocity
+      - effort
+    state:
+      - position
+      - velocity
+      - effort
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+      - velocity
+      - effort
+    state:
+      - position
+      - velocity
+      - effort

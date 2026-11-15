@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-        <mesh filename="package://my_robot_description/meshes/Link_1.STL" />
-
+   
   <!-- 底座：直接作为根连杆，无需 base_footprint -->
   <link name="base_link">
     <inertial>
       <origin xyz="-0.0990296404078184 2.45209794747807E-16 -0.00696313924999062" rpy="0 0 0" />
-      <mass value="0.46039045361841" />
+      <mass value="0.46" />
       <inertia ixx="0.0015194284892792" ixy="8.30108163006363E-19" ixz="-1.46753786082722E-08"
                iyy="0.00607958915845241" iyz="-2.77307536479485E-21" izz="0.0075962669579283" />
     </inertial>
@@ -21,7 +20,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.3 0.3 0.15" />
+        <mesh filename="package://my_robot_description/meshes/collision/base_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -50,7 +49,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.15 0.15 0.15" />
+        <mesh filename="package://my_robot_description/meshes/collision/Link_1.STL" />
       </geometry>
     </collision>
   </link>
@@ -60,8 +59,8 @@
     <parent link="base_link" />
     <child link="Link_1" />
     <axis xyz="0 0 1" />
-    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
-    <dynamics damping="0.3" friction="0.3"/>
+    <limit lower="-6.28" upper="6.28" effort="12.5" velocity="3.14" />
+    <dynamics damping="0.1" friction="0.15"/>
   </joint>
 
   <!-- Link_2 -->
@@ -82,7 +81,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.1 0.1 0.06" />
+        <mesh filename="package://my_robot_description/meshes/collision/Link_2.STL" />
       </geometry>
     </collision>
   </link>
@@ -92,8 +91,9 @@
     <parent link="Link_1" />
     <child link="Link_2" />
     <axis xyz="0 0 -1" />
-    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
-    <dynamics damping="0.3" friction="0.3"/>
+    <!-- URDF/仿真几何坐标系（与网格一致）；真机软件角见 benben_ros2_control.xacro -->
+    <limit lower="-4.19" upper="0.0" effort="12.5" velocity="3.14" />
+    <dynamics damping="0.1" friction="0.15"/>
   </joint>
 
   <!-- Link_3 -->
@@ -114,7 +114,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.15 0.15 0.1" />
+        <mesh filename="package://my_robot_description/meshes/collision/Link_3.STL" />
       </geometry>
     </collision>
   </link>
@@ -124,8 +124,8 @@
     <parent link="Link_2" />
     <child link="Link_3" />
     <axis xyz="0 0 -1" />
-    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
-    <dynamics damping="0.3" friction="0.3"/>
+    <limit lower="-1.75" upper="2.97" effort="12.5" velocity="3.14" />
+    <dynamics damping="0.1" friction="0.15"/>
   </joint>
 
   <!-- Link_4 -->
@@ -140,13 +140,13 @@
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://my_robot_description/meshes/Link_4.STL" />
-      </geometry>
+      </geometry>1
       <material name=""><color rgba="1 1 1 1" /></material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.06 0.06 0.06" />
+        <mesh filename="package://my_robot_description/meshes/collision/Link_4.STL" />
       </geometry>
     </collision>
   </link>
@@ -156,8 +156,8 @@
     <parent link="Link_3" />
     <child link="Link_4" />
     <axis xyz="0 0 -1" />
-    <limit lower="-3.14" upper="3.14" effort="100" velocity="10" />
-    <dynamics damping="0.3" friction="0.3"/>
+    <limit lower="-2.97" upper="2.97" effort="12.5" velocity="3.14" />
+    <dynamics damping="0.1" friction="0.15"/>
   </joint>
 
 

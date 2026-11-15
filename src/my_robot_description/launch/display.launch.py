@@ -9,7 +9,7 @@ from ament_index_python.packages import get_package_share_path
 def generate_launch_description():
 
     urdf_path = os.path.join(
-        get_package_share_path("my_robot_description"), "urdf", "bneben.urdf.xacro"
+        get_package_share_path("my_robot_description"), "urdf", "benben.urdf.xacro"
     )  # 找到 my_robot_description 包的共享目录，然后拼上 urdf/benben.urdf，形成一个完整的文件路径。
 
     rviz_config_path = os.path.join(

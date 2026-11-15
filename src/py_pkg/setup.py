@@ -28,6 +28,11 @@ setup(
             "sub_test=py_pkg.sub_test:main",
             "add_two_ints_server=py_pkg.add_two_ints_server:main",
             "add_two_ints_client=py_pkg.add_two_ints_client:main",
+            "trajectory_test=py_pkg.trajectory_test:main",
+            "benben_publisher=py_pkg.benben_publisher:main",
+            "safe_joint_test=py_pkg.safe_joint_test:main",
+            "benben_safe_joint_test=py_pkg.safe_joint_test:main",
+            "goto_named_pose=py_pkg.goto_named_pose:main",
         ],
     },
 )

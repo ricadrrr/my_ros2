@@ -10,33 +10,31 @@
 
 
     <gazebo>
-        <plugin filename="ignition-gazebo-joint-position-controller-system"
+        <plugin filename="ignition-gazebo6-joint-position-controller-system"
                 name="ignition::gazebo::systems::JointPositionController">
             <joint_name>Joint_1</joint_name>
         </plugin>
     </gazebo>
 
     <gazebo>
-        <plugin filename="ignition-gazebo-joint-position-controller-system"
+        <plugin filename="ignition-gazebo6-joint-position-controller-system"
                 name="ignition::gazebo::systems::JointPositionController">
             <joint_name>Joint_2</joint_name>
         </plugin>
     </gazebo>
+
     <gazebo>
-        <plugin filename="ignition-gazebo-joint-position-controller-system"
+        <plugin filename="ignition-gazebo6-joint-position-controller-system"
                 name="ignition::gazebo::systems::JointPositionController">
             <joint_name>Joint_3</joint_name>
         </plugin>
     </gazebo>
-
+    
     <gazebo>
-        <plugin filename="ignition-gazebo-joint-position-controller-system"
+        <plugin filename="ignition-gazebo6-joint-position-controller-system"
                 name="ignition::gazebo::systems::JointPositionController">
             <joint_name>Joint_4</joint_name>
         </plugin>
     </gazebo>
-
-
-
 
 </robot>

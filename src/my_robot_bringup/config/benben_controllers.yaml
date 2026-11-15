@@ -1,0 +1,43 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    # Jazzy：启动时就把硬件置 active，否则可能不进 on_activate、不使能
+    hardware_components_initial_state:
+      active:
+        - BenbenHardware
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+joint_state_broadcaster:
+  ros__parameters: {}
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - Joint_1
+      - Joint_2
+      - Joint_3
+      - Joint_4
+
+    command_interfaces:
+      - position
+      - velocity
+
+    state_interfaces:
+      - position
+      - velocity
+
+    # trajectory = 执行中允许偏离规划路径多少（不是规划精度）
+    # goal = 终点必须到多准；goto_named_pose 还会再测一次关节角
+    constraints:
+      stopped_velocity_tolerance: 0.08
+      goal_time: 2.0
+      Joint_1: {trajectory: 0.8, goal: 0.08}
+      Joint_2: {trajectory: 0.8, goal: 0.08}
+      Joint_3: {trajectory: 0.8, goal: 0.08}
+      Joint_4: {trajectory: 0.8, goal: 0.08}

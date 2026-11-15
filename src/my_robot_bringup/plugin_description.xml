@@ -1,0 +1,11 @@
+<library path="benben_hardware">
+  <class
+    name="my_robot_bringup/BenbenHardware"
+    type="my_robot_bringup::BenbenHardware"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Benben 4-axis robot arm hardware interface.
+      Supports simulation mode (ROS2 topics via bridge) and real mode (SocketCAN).
+    </description>
+  </class>
+</library>

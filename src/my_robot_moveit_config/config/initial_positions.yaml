@@ -1,0 +1,6 @@
+# 宽松初始姿态
+initial_positions:
+  Joint_1: 0.0
+  Joint_2: -0.5
+  Joint_3: -1.2
+  Joint_4: 0.0
